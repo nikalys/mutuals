@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Compare your Instagram followers and following lists to find mutuals, fans, and who isn't following you back.">
+    <title>check your mutuals</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- ══════════════════════════════════════
+       UPLOAD VIEW
+  ══════════════════════════════════════ -->
+    <section id="view-upload" class="view active" aria-label="Upload files">
+
+        <!-- Hero -->
+        <div class="cell hero-cell">
+            <h1 class="hero-title">check your mutuals</h1>
+            <p class="hero-tagline">Upload your Instagram data export files to compare your lists.</p>
+        </div>
+
+        <!-- Hidden file inputs (outside label cells to avoid event loops) -->
+        <input type="file" id="input-followers" accept=".html">
+        <input type="file" id="input-following" accept=".html">
+
+        <!-- Upload cells -->
+        <div class="upload-row">
+
+            <label class="cell upload-cell" id="cell-followers" for="input-followers"
+                aria-label="Upload followers HTML file">
+                <div class="upload-circle" id="circle-followers">＋</div>
+                <div>
+                    <p class="upload-label">Followers</p>
+                    <p class="upload-sublabel">HTML File</p>
+                </div>
+                <p class="upload-filename" id="filename-followers" hidden></p>
+                <p class="upload-count" id="count-followers" hidden></p>
+            </label>
+
+            <label class="cell upload-cell" id="cell-following" for="input-following"
+                aria-label="Upload following HTML file">
+                <div class="upload-circle" id="circle-following">＋</div>
+                <div>
+                    <p class="upload-label">Following</p>
+                    <p class="upload-sublabel">HTML File</p>
+                </div>
+                <p class="upload-filename" id="filename-following" hidden></p>
+                <p class="upload-count" id="count-following" hidden></p>
+            </label>
+
+        </div>
+
+        <p class="compare-note">Discrepancies in following count are likely due to deactivated accounts.</p>
+
+        <!-- Status bar -->
+        <div class="cell status-bar" id="status-bar">
+            <div class="status-dot" id="status-dot">···</div>
+            <div class="status-text-wrap">
+                <p class="status-title" id="status-text">Status: Incomplete</p>
+                <p class="status-subtitle" id="status-sub">Upload both files to continue</p>
+            </div>
+            <span class="badge" id="status-badge">Pending</span>
+        </div>
+
+        <!-- Compare button -->
+        <button class="btn-compare cell" id="btn-compare" disabled>
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"
+                aria-hidden="true">
+                <line x1="18" y1="20" x2="18" y2="10" />
+                <line x1="12" y1="20" x2="12" y2="4" />
+                <line x1="6" y1="20" x2="6" y2="14" />
+            </svg>
+            Compare Lists
+        </button>
+
+        <!-- Indicator cells (stacked full-width) -->
+        <div class="cell indicator" id="cell-privacy">
+            <span class="indicator-label">Files processed locally, your data never leaves this page</span>
+            <div class="indicator-icon" style="color: var(--green);">✓</div>
+        </div>
+        <div class="cell indicator" id="cell-error">
+            <div class="indicator-icon red">!</div>
+            <span class="indicator-label" id="error-text">Format error detected</span>
+        </div>
+
+    </section>
+
+    <!-- ══════════════════════════════════════
+       RESULTS VIEW
+  ══════════════════════════════════════ -->
+    <section id="view-results" class="view" aria-label="Comparison results">
+
+        <!-- Hero -->
+        <div class="cell">
+            <h1 class="hero-title">Breakdown</h1>
+            <p class="hero-tagline">Here's how your Instagram connections break down.</p>
+        </div>
+
+        <!-- Not Following Back — full width -->
+        <details class="cell card-nfb accordion-cell" id="result-not-following-back" open>
+            <summary class="card-summary">
+                <div class="card-header">
+                    <div class="card-icon red">✕</div>
+                    <div class="card-title-wrap">
+                        <p class="card-title">Not Following Back</p>
+                        <p class="card-sub">You follow them — they don't follow you.</p>
+                    </div>
+                    <span class="card-count red" id="count-not-following-back">0</span>
+                    <span class="chevron"></span>
+                </div>
+            </summary>
+            <div class="accordion-content">
+                <ul class="username-list" id="list-not-following-back" aria-label="Not following back list"></ul>
+            </div>
+        </details>
+
+        <!-- Mutuals + Fans row -->
+        <div class="results-row">
+
+            <details class="cell card-small accordion-cell" id="result-mutuals" open>
+                <summary class="card-summary">
+                    <div class="card-header">
+                        <div class="card-icon green">✓</div>
+                        <div class="card-title-wrap">
+                            <p class="card-title">Mutuals</p>
+                            <p class="card-sub">Following each other.</p>
+                        </div>
+                        <span class="card-count green" id="count-mutuals">0</span>
+                        <span class="chevron"></span>
+                    </div>
+                </summary>
+                <div class="accordion-content">
+                    <ul class="username-list" id="list-mutuals" aria-label="Mutuals list"></ul>
+                </div>
+            </details>
+
+            <details class="cell card-small accordion-cell" id="result-fans" open>
+                <summary class="card-summary">
+                    <div class="card-header">
+                        <div class="card-icon yellow">▲</div>
+                        <div class="card-title-wrap">
+                            <p class="card-title">Fans</p>
+                            <p class="card-sub">They follow you — you don't follow back.</p>
+                        </div>
+                        <span class="card-count yellow" id="count-fans">0</span>
+                        <span class="chevron"></span>
+                    </div>
+                </summary>
+                <div class="accordion-content">
+                    <ul class="username-list" id="list-fans" aria-label="Fans list"></ul>
+                </div>
+            </details>
+
+        </div>
+
+    </section>
+
+    <script src="app.js" defer></script>
+</body>
+
+</html>

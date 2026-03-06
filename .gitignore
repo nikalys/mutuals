@@ -1,0 +1,22 @@
+# Node artifacts
+node_modules/
+
+# Environment files
+.env
+
+# Logs
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor folders
+.vscode/
+
+# Build folders
+dist/
+build/
+
+# Optional
+coverage/
